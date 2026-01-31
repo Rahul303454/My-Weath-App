@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Pro</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+    </style>
+</head>
+
+<body class="bg-[#0f172a] text-white min-h-screen">
+
+<div id="bg-container"
+     class="fixed inset-0 bg-gradient-to-br from-indigo-900 via-slate-900 to-black -z-10">
+</div>
+
+<div class="max-w-6xl mx-auto px-4 py-10">
+
+    <!-- HEADER -->
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6 mb-10">
+        <div>
+            <h1 class="text-4xl font-extrabold">
+                Weather<span class="text-blue-400">Pro</span>
+            </h1>
+            <!-- <p class="text-slate-400">Real-time Weather</p> -->
+        </div>
+
+        <form id="searchForm" class="relative w-full md:w-96">
+            <input id="cityInput" type="text"
+                   placeholder="Enter city name"
+                   class="w-full bg-white/5 border border-white/10 rounded-2xl
+                          py-4 px-6 pr-14 outline-none">
+            <button class="absolute right-3 top-1/2 -translate-y-1/2
+                           bg-blue-600 p-2 rounded-xl">
+                <i data-lucide="search"></i>
+            </button>
+        </form>
+    </div>
+
+    <!-- LOADING -->
+    <div id="loading" class="hidden text-center py-20">
+        <div class="border-4 border-white/10 border-t-blue-500
+                    rounded-full w-12 h-12 animate-spin mx-auto mb-4"></div>
+        <p class="text-slate-400 text-xs uppercase tracking-widest">
+            Loading Weather...
+        </p>
+    </div>
+
+    <!-- ERROR -->
+    <div id="error"
+         class="hidden glass p-5 rounded-xl max-w-md mx-auto text-center mb-6">
+        <p id="errorMsg"></p>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+
+            <!-- MAIN WEATHER (LEFT) -->
+            <div class="lg:col-span-2 glass rounded-3xl p-10 flex flex-col justify-between">
+
+                <div>
+                    <h2 id="cityName" class="text-4xl font-extrabold mb-1"></h2>
+                    <p id="localTime" class="text-blue-300 text-sm"></p>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center gap-10 my-10">
+                    <img id="mainIcon" class="w-40 h-40" alt="">
+                    <div>
+                        <div class="flex items-start">
+                            <span id="tempValue" class="text-[7rem] font-black"></span>
+                            <span class="text-5xl mt-3 text-blue-400">°C</span>
+                        </div>
+                        <p class="text-slate-400">
+                            Feels like <span id="feelsLike" class="font-bold"></span>°C
+                        </p>
+                        <p id="conditionText" class="font-semibold mt-2"></p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-white/10 pt-6">
+                    <div>Humidity <p id="humidity" class="font-bold"></p></div>
+                    <div>Wind <p id="wind" class="font-bold"></p></div>
+                    <div>Visibility <p id="vis" class="font-bold"></p></div>
+                    <div>UV Index <p id="uv" class="font-bold"></p></div>
+                </div>
+            </div>
+
+            <!-- FORECAST (RIGHT - FULL HEIGHT) -->
+            <div class="glass rounded-3xl p-8 flex flex-col justify-between">
+                <h3 class="text-xs uppercase font-bold tracking-widest text-blue-300 mb-6">
+                    3-Day Forecast
+                </h3>
+
+                <div id="forecastContainer" class="space-y-6 flex-1 flex flex-col justify-center">
+                    <!-- JS injects forecast -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="app.js">
+</script>
+
+</body>
+</html>
